@@ -1,5 +1,7 @@
 # cmux-tiler
 
+English | [한국어](README.ko.md)
+
 Build an N-pane grid in [cmux](https://cmux.com) with one command and keep every pane evenly sized.
 
 cmux has no "equalize panes" command, and every new split halves the pane it splits, so a few splits leave you with
@@ -10,6 +12,19 @@ until they are equal.
 cmux-tiler grid 4x4 --name agents --cwd ~/work --cmd "claude"
 cmux-tiler even workspace:34
 ```
+
+## Quick start
+
+```
+git clone https://github.com/ganggyunggyu/cmux-tiler
+cd cmux-tiler && ./install.sh
+
+# inside a cmux terminal
+cmux-tiler grid 3x2 --name agents --cmd "claude"   # 6 equal panes, each running claude
+cmux-tiler even workspace:12                       # fix an existing, lopsided tab
+```
+
+Find a workspace ref with `cmux list-workspaces`.
 
 ## How it works
 
@@ -64,6 +79,10 @@ selected again when done.
 npm test            # layout planner (pure logic)
 ./test/smoke.sh 4x4 # needs cmux; builds a grid, equalizes, closes it
 ```
+
+## Feedback
+
+Tried it? Tell me what worked and what did not in [issues](https://github.com/ganggyunggyu/cmux-tiler/issues). Theme, display scale and grid size help a lot.
 
 ## License
 

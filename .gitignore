@@ -1,3 +1,4 @@
 node_modules/
 native/measure
 .DS_Store
+.promo/
