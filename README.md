@@ -1,89 +1,73 @@
 # cmux-tiler
 
-English | [한국어](README.ko.md)
+[한국어](README.ko.md)
 
-Build an N-pane grid in [cmux](https://cmux.com) with one command and keep every pane evenly sized.
+Create a grid of evenly sized panes in [cmux](https://cmux.com) on macOS. Use one command to set up a workspace for coding agents, shells, log tails, or dev servers.
 
-cmux has no "equalize panes" command, and every new split halves the pane it splits, so a few splits leave you with
-one huge pane and several slivers. `cmux-tiler` splits a workspace into a `cols x rows` grid and then resizes the panes
-until they are equal.
-
-```
-cmux-tiler grid 4x4 --name agents --cwd ~/work --cmd "claude"
-cmux-tiler even workspace:34
+```bash
+cmux-tiler grid 2x2 --name dev
 ```
 
-## Quick start
-
-```
-git clone https://github.com/ganggyunggyu/cmux-tiler
-cd cmux-tiler && ./install.sh
-
-# inside a cmux terminal
-cmux-tiler grid 3x2 --name agents --cmd "claude"   # 6 equal panes, each running claude
-cmux-tiler even workspace:12                       # fix an existing, lopsided tab
-```
-
-Find a workspace ref with `cmux list-workspaces`.
-
-## How it works
-
-`cmux resize-pane` is the only layout control cmux exposes, and it never reports pane geometry. `cmux-tiler` closes the
-loop itself:
-
-1. Capture only the cmux window (`screencapture -l`, the window is not brought to the front).
-2. Find each pane's header icon cluster in the pixels to get every pane's right edge and header row.
-3. Compare against an even split, move the first boundary that is off, and measure again.
-
-Splits are nested, so moving one boundary shifts others. Boundaries are fixed one at a time, left to right and top to
-bottom, with a per-axis gain learned from each move.
-
-## Requirements
-
-- macOS, cmux, Node >= 23.6 (runs TypeScript directly), Xcode command line tools (`swiftc`)
-- Screen Recording permission for the terminal running cmux
-- Dark theme. Header icons are found by brightness; tune with `CMUX_TILER_THRESHOLD` (default 140)
-- Run inside a cmux terminal. cmux only accepts socket commands from processes it started
+That opens a new workspace named `dev` with four panes of roughly the same size.
 
 ## Install
 
-```
-git clone https://github.com/ganggyunggyu/cmux-tiler
-cd cmux-tiler && ./install.sh
-```
+You need macOS, cmux, Node.js 23.6 or later, and Xcode Command Line Tools (`swiftc`). Run `xcode-select --install` if the tools are missing.
 
-## Commands
-
-| Command | What it does |
-|---|---|
-| `grid <cols>x<rows> [--name N] [--cwd DIR] [--cmd CMD]` | New workspace, split into a grid, equalize. `--cmd` is sent to every pane |
-| `even <workspace-ref> [--panes a,b,c] [--left PX] [--tol PX]` | Equalize an existing workspace |
-| `close <workspace-ref>` | Close a workspace |
-
-- `--panes` lists pane refs in column-major order (left column top to bottom, then the next). The default is the order of
-  `cmux list-panes`, which matches for grids built by `grid`.
-- `--left` is the x pixel where the pane area starts (the sidebar edge). Default 360 for a 2x Retina window.
-- `--tol` is the accepted error in pixels (default 14).
-
-The workspace being equalized is selected while measuring (the window has to show it) and the previous workspace is
-selected again when done.
-
-## Limits
-
-- Assumes a grid-like layout: full-height column dividers, rows split inside each column. Irregular layouts may not converge.
-- Measures pixels, so a custom cmux theme with different header icons may need a different threshold.
-
-## Tests
-
-```
-npm test            # layout planner (pure logic)
-./test/smoke.sh 4x4 # needs cmux; builds a grid, equalizes, closes it
+```bash
+git clone https://github.com/ganggyunggyu/cmux-tiler.git
+cd cmux-tiler
+./install.sh
 ```
 
-## Feedback
+The installer builds the native measurement helper and links the CLI into `~/.local/bin`. If your shell cannot find `cmux-tiler`, add `$HOME/.local/bin` to your `PATH` in your shell configuration and start a new shell. Keep the cloned directory in place because the link points into it.
 
-Tried it? Tell me what worked and what did not in [issues](https://github.com/ganggyunggyu/cmux-tiler/issues). Theme, display scale and grid size help a lot.
+In macOS **System Settings → Privacy & Security → Screen & System Audio Recording**, allow screen recording for the terminal app running the command. Use a dark cmux theme and run the commands from a terminal inside cmux so the CLI can reach the cmux socket.
 
-## License
+## Use
 
-MIT
+```bash
+# Create three columns and two rows, starting panes in your home directory.
+cmux-tiler grid 3x2 --name agents --cwd "$HOME"
+
+# Optional: if Claude Code is installed, start it in every pane.
+cmux-tiler grid 3x2 --name claude --cmd 'claude'
+
+# Send the same command to every pane in a new workspace.
+cmux-tiler grid 2x2 --name shells --cmd 'pwd'
+
+# Find an existing workspace reference.
+cmux list-workspaces
+
+# Replace workspace:34 with the reference you want to resize.
+cmux-tiler even workspace:34
+```
+
+| Command | Behavior |
+| --- | --- |
+| `grid <cols>x<rows> [--name N] [--cwd DIR] [--cmd CMD]` | Creates and balances a workspace. The current directory is the default. The optional command runs in every pane. |
+| `even <workspace-ref> [--panes a,b,c] [--left PX] [--tol PX]` | Balances the panes in an existing workspace. |
+| `close <workspace-ref>` | Closes the specified workspace and its panes. |
+
+For `even`, the default pane order comes from `cmux list-panes`. If the order differs from the layout, give `--panes` a comma-separated list of pane references, top to bottom in each column, starting at the left. Use `cmux list-panes --workspace workspace:34` to find them.
+
+## How it works
+
+The Swift helper takes a local screenshot of the target cmux window, measures pane edges from header icons, and removes the temporary capture after processing. The TypeScript CLI moves one boundary at a time with `cmux resize-pane`, measuring again after each move. It temporarily selects the target workspace when needed and restores the previous selection afterward.
+
+## Troubleshooting
+
+- **Capture failed.** Check macOS screen-recording permission for the terminal app.
+- **Wrong pane count.** Use a dark theme with visible pane headers. Custom themes may need a different `CMUX_TILER_THRESHOLD` (default `140`). Prefix the command with `CMUX_TILER_THRESHOLD=<value>` to try another threshold.
+- **Panes are still uneven.** The tool expects full-height columns with rows inside each column. Irregular layouts may fail to converge. For `even`, `--left` sets the pane area's left edge in screenshot pixels (default `360` for the original 2× Retina layout), and `--tol` sets the accepted error in pixels (default `14`).
+
+## Feedback and development
+
+If you try it, share what you used the grid for and what got in the way in [GitHub Issues](https://github.com/ganggyunggyu/cmux-tiler/issues/new). For a layout problem, include your macOS and cmux versions, theme, display scaling, grid size, and the error or observed behavior. If it saves you time, a GitHub star is welcome.
+
+```bash
+npm test                       # Test the layout planner.
+./test/smoke.sh 2x2             # In cmux, create, balance, and close a test grid.
+```
+
+[MIT License](LICENSE)
