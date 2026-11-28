@@ -2,7 +2,7 @@ import { buildGrid } from './grid.ts';
 import { evenWorkspace } from './even.ts';
 import { closeWorkspace } from './cmux.ts';
 
-const USAGE = `cmux-tiler grid <cols>x<rows> [--name N] [--cwd DIR] [--cmd CMD]
+const USAGE = `cmux-tiler grid <cols>x<rows> [--name N] [--cwd DIR] [--cmd CMD] [--no-even]
 cmux-tiler even <workspace-ref> [--panes pane:1,pane:2,...] [--left PX] [--tol PX]
 cmux-tiler close <workspace-ref>`;
 
@@ -33,6 +33,7 @@ const handleGrid = async (args: string[]) => {
   const { cols, rows } = parseShape(args[0]);
   const name = readFlag(args, 'name') ?? `grid ${cols}x${rows}`;
   const { workspace } = await buildGrid({ cols, rows, name, cwd: readFlag(args, 'cwd') ?? process.cwd(), command: readFlag(args, 'cmd') });
+  if (args.includes("--no-even")) return console.log(`${workspace} ${name}: ${cols * rows}칸 생성 (균등화 생략)`);
   await evenWorkspace(evenOptions(workspace, args));
   console.log(`${workspace} ${name}: ${cols * rows}칸 균등 완료`);
 };

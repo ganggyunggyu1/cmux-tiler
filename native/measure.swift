@@ -15,11 +15,18 @@ guard let win = windows.first(where: {
 }), let windowId = win["kCGWindowNumber"] as? Int else { print("ERR no cmux window titled \(titleKey)"); exit(1) }
 
 let path = NSTemporaryDirectory() + "cmux-tiler-\(getpid()).png"
+let keepDir = ProcessInfo.processInfo.environment["CMUX_TILER_KEEP"]
 let shot = Process()
 shot.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
 shot.arguments = ["-x", "-o", "-l", "\(windowId)", path]
 try shot.run(); shot.waitUntilExit()
-defer { try? FileManager.default.removeItem(atPath: path) }
+defer {
+  if let dir = keepDir {
+    try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+    try? FileManager.default.copyItem(atPath: path, toPath: "\(dir)/frame-\(Int(Date().timeIntervalSince1970 * 1000)).png")
+  }
+  try? FileManager.default.removeItem(atPath: path)
+}
 guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let rep = NSBitmapImageRep(data: data),
       let pixels = rep.bitmapData else { print("ERR capture failed (grant Screen Recording to your terminal)"); exit(1) }
 
