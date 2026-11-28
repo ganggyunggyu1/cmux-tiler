@@ -1,5 +1,7 @@
 # cmux-tiler
 
+![cmux-tiler 데모: 쏠린 4x2 격자가 균등해지는 과정](docs/demo.gif)
+
 [English](README.md)
 
 macOS의 [cmux](https://cmux.com)에서 터미널 창을 일정한 크기의 격자로 나눕니다. 코딩 에이전트, 셸, 실시간 로그, 개발 서버를 한 워크스페이스에 띄울 때 쓸 수 있습니다.

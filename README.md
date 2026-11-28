@@ -1,5 +1,7 @@
 # cmux-tiler
 
+![cmux-tiler demo: a lopsided 4x2 grid evened out](docs/demo.gif)
+
 [한국어](README.ko.md)
 
 Create a grid of evenly sized panes in [cmux](https://cmux.com) on macOS. Use one command to set up a workspace for coding agents, shells, log tails, or dev servers.
