@@ -1,0 +1,13 @@
+{
+  "name": "cmux-tiler",
+  "version": "0.1.0",
+  "description": "Build N-pane grids in cmux and keep every pane evenly sized",
+  "type": "module",
+  "bin": { "cmux-tiler": "./bin/cmux-tiler.ts" },
+  "scripts": {
+    "build:native": "swiftc -O native/measure.swift -o native/measure",
+    "test": "node --test test/plan.test.ts"
+  },
+  "engines": { "node": ">=23.6" },
+  "license": "MIT"
+}
