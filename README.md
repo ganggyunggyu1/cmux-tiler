@@ -17,7 +17,7 @@ That opens a new workspace named `dev` with four panes of roughly the same size.
 You need macOS, cmux, Node.js 23.6 or later, and Xcode Command Line Tools (`swiftc`). Run `xcode-select --install` if the tools are missing.
 
 ```bash
-git clone https://github.com/ganggyunggyu/cmux-tiler.git
+git clone https://github.com/ganggyunggyu1/cmux-tiler.git
 cd cmux-tiler
 ./install.sh
 ```
@@ -65,7 +65,7 @@ The Swift helper takes a local screenshot of the target cmux window, measures pa
 
 ## Feedback and development
 
-If you try it, share what you used the grid for and what got in the way in [GitHub Issues](https://github.com/ganggyunggyu/cmux-tiler/issues/new). For a layout problem, include your macOS and cmux versions, theme, display scaling, grid size, and the error or observed behavior. If it saves you time, a GitHub star is welcome.
+If you try it, share what you used the grid for and what got in the way in [GitHub Issues](https://github.com/ganggyunggyu1/cmux-tiler/issues/new). For a layout problem, include your macOS and cmux versions, theme, display scaling, grid size, and the error or observed behavior. If it saves you time, a GitHub star is welcome.
 
 ```bash
 npm test                       # Test the layout planner.

@@ -12,9 +12,9 @@
 cmux-tiler grid 2x2 --name dev
 ```
 
-기존 워크스페이스는 `cmux list-workspaces`에서 참조값을 찾아 `cmux-tiler even workspace:34`처럼 정리할 수 있습니다. 설치와 화면 기록 권한 설정은 [한국어 README](https://github.com/ganggyunggyu/cmux-tiler/blob/main/README.ko.md)에 적었습니다.
+기존 워크스페이스는 `cmux list-workspaces`에서 참조값을 찾아 `cmux-tiler even workspace:34`처럼 정리할 수 있습니다. 설치와 화면 기록 권한 설정은 [한국어 README](https://github.com/ganggyunggyu1/cmux-tiler/blob/main/README.ko.md)에 적었습니다.
 
-cmux를 쓰고 있다면 평소 쓰던 테마에서 2×2나 3×2를 한 번 만들어봐 주세요. 어떤 용도로 써봤는지, 어디서 막혔는지 [GitHub 이슈](https://github.com/ganggyunggyu/cmux-tiler/issues/new)에 남겨주시면 다음 수정에 참고하겠습니다. 다음에도 쓰고 싶다면 [GitHub Star](https://github.com/ganggyunggyu/cmux-tiler)도 환영합니다.
+cmux를 쓰고 있다면 평소 쓰던 테마에서 2×2나 3×2를 한 번 만들어봐 주세요. 어떤 용도로 써봤는지, 어디서 막혔는지 [GitHub 이슈](https://github.com/ganggyunggyu1/cmux-tiler/issues/new)에 남겨주시면 다음 수정에 참고하겠습니다. 다음에도 쓰고 싶다면 [GitHub Star](https://github.com/ganggyunggyu1/cmux-tiler)도 환영합니다.
 
 ## 해외 개발자 커뮤니티
 
@@ -26,4 +26,4 @@ Run `cmux-tiler grid 2x2 --name dev` from inside cmux to create and balance a fo
 
 If you use cmux, I'd love to hear how you arrange your panes and whether a 2×2 or 3×2 grid works with your theme. I'm especially interested in anything that makes setup confusing or produces unexpected sizes.
 
-[Source and setup](https://github.com/ganggyunggyu/cmux-tiler) · [Report what happened](https://github.com/ganggyunggyu/cmux-tiler/issues/new)
+[Source and setup](https://github.com/ganggyunggyu1/cmux-tiler) · [Report what happened](https://github.com/ganggyunggyu1/cmux-tiler/issues/new)

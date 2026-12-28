@@ -17,7 +17,7 @@ cmux-tiler grid 2x2 --name dev
 macOS, cmux, Node.js 23.6 이상, Xcode 명령줄 도구(`swiftc`)가 필요합니다. 명령줄 도구가 없다면 `xcode-select --install`을 실행하세요.
 
 ```bash
-git clone https://github.com/ganggyunggyu/cmux-tiler.git
+git clone https://github.com/ganggyunggyu1/cmux-tiler.git
 cd cmux-tiler
 ./install.sh
 ```
@@ -65,7 +65,7 @@ Swift 도구가 대상 cmux 창을 로컬에서 캡처하고, 각 터미널 창�
 
 ## 사용 후기와 개발
 
-어떤 용도로 써봤는지, 어디에서 막혔는지 [GitHub Issues](https://github.com/ganggyunggyu/cmux-tiler/issues/new)에 남겨주세요. 배치 문제가 있다면 macOS·cmux 버전, 테마, 디스플레이 배율, 격자 크기와 오류 또는 화면 상태를 알려주세요. 써보고 도움이 됐다면 GitHub Star도 환영합니다.
+어떤 용도로 써봤는지, 어디에서 막혔는지 [GitHub Issues](https://github.com/ganggyunggyu1/cmux-tiler/issues/new)에 남겨주세요. 배치 문제가 있다면 macOS·cmux 버전, 테마, 디스플레이 배율, 격자 크기와 오류 또는 화면 상태를 알려주세요. 써보고 도움이 됐다면 GitHub Star도 환영합니다.
 
 ```bash
 npm test                       # 배치 계산을 테스트합니다.

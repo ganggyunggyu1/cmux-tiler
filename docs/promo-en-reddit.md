@@ -8,5 +8,5 @@ header icons in the pixels, nudges one boundary at a time and re-measures.
   cmux-tiler grid 3x2 --name agents --cmd "claude"
   cmux-tiler even workspace:12
 
-macOS, Node >= 23.6, swiftc. MIT. https://github.com/ganggyunggyu/cmux-tiler
+macOS, Node >= 23.6, swiftc. MIT. https://github.com/ganggyunggyu1/cmux-tiler
 I would like to hear whether it converges on your theme/display scale. Issues welcome.
