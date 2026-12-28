@@ -13,4 +13,4 @@ description: cmux 탭을 N칸 격자로 만들거나 pane 크기를 균등하게
 
 cmux 터미널 안에서 실행한다. 측정 중에는 대상 탭이 잠깐 선택되고 끝나면 원래 탭으로 돌아온다.
 미설치면 `git clone https://github.com/ganggyunggyu1/cmux-tiler && ./install.sh`.
-수렴하지 않으면 `--tol`을 키우거나 `CMUX_TILER_THRESHOLD`를 조정한다. README의 Limits를 확인한다.
+수렴하지 않으면 `--tol`을 키우거나 `CMUX_TILER_THRESHOLD`를 조정한다. README의 Troubleshooting을 확인한다.
